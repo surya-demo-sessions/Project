@@ -4,10 +4,9 @@ OpenNav is a class project prototype for navigation that makes route choices eas
 
 ## Open the project
 
-- **App:** [index.html](index.html)
-- **Presentation:** [presentation.html](presentation.html)
-
-For a live public link, enable GitHub Pages for the main branch and root folder in **Settings → Pages**. GitHub will show the published URL on that page.
+- **Live app:** [surya-demo-sessions.github.io/Project](https://surya-demo-sessions.github.io/Project/)
+- **Presentation:** [OpenNav class presentation](https://surya-demo-sessions.github.io/Project/presentation.html)
+- **Source code:** [GitHub repository](https://github.com/surya-demo-sessions/Project)
 
 ## Demo flow
 
@@ -19,7 +18,7 @@ For a live public link, enable GitHub Pages for the main branch and root folder 
 
 ## How it works
 
-This is a static HTML, CSS, and JavaScript project. Leaflet displays the map; OpenStreetMap data provides map tiles and place search (Nominatim); the public OSRM demo service provides driving routes and maneuvers. No API key or app server is used.
+This is a static HTML, CSS, and JavaScript project. Leaflet displays the map; OpenStreetMap data provides map tiles and place search (Nominatim); the public OSRM demo service provides driving routes and maneuvers. GitHub Pages hosts the site. No API key or app server is used.
 
 The map and routing services are independent public services. They need an internet connection, may rate-limit requests, and may change availability. Follow their usage policies and attribution requirements before wider use.
 
