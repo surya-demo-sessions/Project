@@ -11,14 +11,14 @@ OpenNav is a class project prototype for navigation that makes route choices eas
 ## Demo flow
 
 1. Open the app and use the sample trip: Connaught Place, New Delhi → India Gate, New Delhi.
-2. Press **Find my routes**.
+2. Press **Find routes**.
 3. Compare the route choices and select a route card or line on the map.
 4. Review the turn-by-turn list. Try swapping the start and destination or searching for another place.
 5. The location button can use the device location after the browser asks for permission.
 
 ## How it works
 
-This is a static HTML, CSS, and JavaScript project. Leaflet displays the map; OpenStreetMap data provides map tiles and place search (Nominatim); the public OSRM demo service provides driving routes and maneuvers. GitHub Pages hosts the site. No API key or app server is used.
+This is a static HTML, CSS, and JavaScript project. Leaflet displays the map; OpenStreetMap data provides map tiles and place search (Nominatim); the public OSRM demo service provides driving routes and maneuvers. GitHub Pages hosts the site.
 
 The map and routing services are independent public services. They need an internet connection, may rate-limit requests, and may change availability. Follow their usage policies and attribution requirements before wider use.
 
@@ -32,3 +32,14 @@ This prototype does not include live traffic, closures, verified safety informat
 - Add route preferences only where the routing provider supports them.
 - Research accessibility needs and validate any accessibility features with users.
 - Explore a reliable production routing and traffic data source.
+
+## Contributors
+
+| Contributor | Contribution |
+|---|---|
+| S. Sai Surya | Idea and backend developer |
+| D. Charan Teja | Web designer |
+| M. Asritha | Web theme designer |
+| G. S. S. Priya | Web theme designer |
+| R. Sampath Sai Sujith | what3word API |
+| S. Rohil Sangeeth | Research on navigation |
