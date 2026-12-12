@@ -43,3 +43,9 @@ This prototype does not include live traffic, closures, verified safety informat
 | G. S. S. Priya | Web theme designer |
 | R. Sampath Sai Sujith | what3word API |
 | S. Rohil Sangeeth | Research on navigation |
+
+## Android APK
+
+A debug APK can be built from this repository with GitHub Actions. The workflow runs when the app or Android build setup changes on `main`, or you can start it manually from the **Actions** tab by selecting **Build OpenNav Android APK** and choosing **Run workflow**.
+
+When the run succeeds, download the `opennav-android-apk` artifact, unzip it, and install `app-debug.apk` on an Android phone. You may need to allow your browser or file manager to install apps. This debug build is for class demonstrations and direct device testing; it is not signed for Google Play. OpenNav still needs an internet connection for its map, routing, place search, and weather services.
