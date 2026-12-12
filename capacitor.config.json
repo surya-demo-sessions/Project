@@ -1,0 +1,8 @@
+{
+  "appId": "com.suryademo.opennav",
+  "appName": "OpenNav",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
