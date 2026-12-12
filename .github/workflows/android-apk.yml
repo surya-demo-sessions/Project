@@ -48,9 +48,23 @@ jobs:
           mkdir -p www
           cp index.html presentation.html README.md www/
 
-      - name: Create Android project
+      - name: Create Android project and declare location access
         run: |
           npx cap add android
+          node <<'NODE'
+          const fs = require('node:fs');
+          const manifest = 'android/app/src/main/AndroidManifest.xml';
+          let xml = fs.readFileSync(manifest, 'utf8');
+          const permissions = [
+            '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+            '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+            '    <uses-feature android:name="android.hardware.location.gps" android:required="false" />'
+          ].join('\n') + '\n';
+          if (!xml.includes('android.permission.ACCESS_FINE_LOCATION')) {
+            xml = xml.replace(/<application\b/, permissions + '    <application');
+          }
+          fs.writeFileSync(manifest, xml);
+          NODE
           npx cap sync android
 
       - name: Build APK
