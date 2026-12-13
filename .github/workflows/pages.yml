@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Build static site with local Leaflet
+      - name: Build static site with embedded Leaflet
         run: |
           mkdir -p _site/vendor/leaflet
           cp index.html README.md presentation.html _site/
@@ -30,6 +30,19 @@ jobs:
           tar -xzf leaflet-1.9.4.tgz
           cp -R package/dist/. _site/vendor/leaflet/
           cp package/LICENSE _site/vendor/leaflet/LICENSE
+          python3 - <<'PY'
+          from pathlib import Path
+          site = Path('_site')
+          page = (site / 'index.html').read_text()
+          css = (site / 'vendor/leaflet/leaflet.css').read_text()
+          css = css.replace('url(images/', 'url(./vendor/leaflet/images/')
+          js = (site / 'vendor/leaflet/leaflet.js').read_text()
+          page = page.replace('<link rel="stylesheet" href="./vendor/leaflet/leaflet.css">', '<style>\n' + css + '\n</style>')
+          page = page.replace('<script src="./vendor/leaflet/leaflet.js"></script>', '<script>\n' + js + '\n</script>')
+          if 'vendor/leaflet/leaflet.css' in page or 'vendor/leaflet/leaflet.js' in page:
+              raise SystemExit('Could not embed Leaflet into index.html')
+          (site / 'index.html').write_text(page)
+          PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
